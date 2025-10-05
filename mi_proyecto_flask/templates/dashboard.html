@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <h2>Dashboard - Gestión de Posts</h2>
+        
+        <!-- Formulario Crear Post -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5>Crear Nuevo Post</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('create_post') }}">
+                    <div class="mb-3">
+                        <input type="text" name="title" class="form-control" placeholder="Título del post" required>
+                    </div>
+                    <div class="mb-3">
+                        <textarea name="content" class="form-control" placeholder="Contenido" rows="4" required></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <select name="category_id" class="form-select" required>
+                            <option value="">Seleccionar categoría</option>
+                            <option value="1">Tecnología</option>
+                            <option value="2">Deportes</option>
+                            <option value="3">Educación</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Crear Post</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Posts Existentes -->
+        <div class="card">
+            <div class="card-header">
+                <h5>Mis Posts</h5>
+            </div>
+            <div class="card-body">
+                <p>Aquí se mostrarían los posts del usuario con opciones para editar y eliminar.</p>
+                <p><strong>Relaciones implementadas:</strong> Usuario → Posts → Categorías</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

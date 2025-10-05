@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 mx-auto text-center">
+        <h1>Bienvenido al Sistema de Blog</h1>
+        <p class="lead">Desarrollado con Flask y MySQL</p>
+        
+        {% if not current_user.is_authenticated %}
+            <div class="mt-4">
+                <a href="{{ url_for('login') }}" class="btn btn-primary">Iniciar Sesión</a>
+                <a href="{{ url_for('register') }}" class="btn btn-outline-primary">Registrarse</a>
+            </div>
+        {% else %}
+            <div class="mt-4">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-success">Ir al Dashboard</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
